@@ -269,6 +269,103 @@ td[data-label=No]{white-space:nowrap}
 .me{margin-top:auto;font-size:11.5px;padding:9px 12px;background:#ffffff0f;border-radius:10px;overflow:hidden}.me b{display:block;font-weight:650;color:#fff;overflow:hidden;text-overflow:ellipsis}.me span{opacity:.8}.me+.sync{margin-top:8px}
 #utb input,#utb select{min-width:120px}
 </style>
+<style media="screen">
+/* ===== Adaptif: HP, tablet, laptop, PC ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.tab .sm,#accBtn{display:none}
+.head-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+img,svg{max-width:100%}
+.stat strong,.kpi strong{overflow-wrap:anywhere}
+.money-cell,#ptb td[data-label=Tagihan],#ptb td[data-label=Terbayar],#ptb td[data-label=Sisa]{white-space:nowrap}
+.side{overflow-y:auto}
+
+/* HP & tablet tegak: menu di bawah */
+@media (max-width:900px){
+ .side{height:auto;overflow:visible;align-items:stretch}
+ .side .tabs{min-width:0;align-items:stretch}
+ .side .tab{min-height:52px;font-size:10.5px;white-space:nowrap;line-height:1.2}
+ .side .tab span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+ .side .me{display:none}
+ body.showMe .side .me{display:block;position:fixed;top:64px;right:10px;margin:0;width:min(290px,calc(100vw - 20px));background:#0b3b43;color:#cfe3e5;padding:14px;font-size:13px;box-shadow:0 14px 40px #0006}
+ body.showMe .side .me .actions button{font-size:13px!important;padding:9px 12px!important}
+ #accBtn{display:inline-flex;width:42px;padding:0}
+ #accBtn[hidden]{display:none}
+ header .wrap{flex-wrap:nowrap}
+ header .page-title{min-width:0}
+}
+/* HP */
+@media (max-width:600px){
+ .tab .lg{display:none}
+ .tab .sm{display:inline}
+ header h1{font-size:17px}
+ #newBtn{padding:9px 12px;white-space:nowrap}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stat{padding:12px}
+ .stat strong{font-size:clamp(17px,5.2vw,24px)}
+ .stat small{font-size:11px}
+ .card{padding:14px;margin-bottom:12px}
+ .dgrid{gap:12px}
+ .dgrid>.card{grid-column:1/-1;margin:0}
+ .xl span,.col b{font-size:10.5px}
+}
+@media (max-width:360px){
+ .side .tabs{gap:0}
+ .side .tab{font-size:9px;padding:6px 0;letter-spacing:-.2px}
+}
+/* Tablet tegak: manfaatkan lebar layar */
+@media (min-width:601px) and (max-width:900px){
+ .row,.row3{grid-template-columns:1fr 1fr}
+ .tools{grid-template-columns:1fr 1fr}
+ .tools>input{grid-column:1/-1}
+}
+/* Tampilan kartu: isi lebih rapat */
+@media (max-width:800px){
+ td{padding:3px 7px}
+ tbody tr{padding:9px 6px}
+}
+@media (min-width:601px) and (max-width:800px){
+ #tb,#ptb,#utb,#schoolReport,#debtors tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #tb tr,#ptb tr,#utb tr,#schoolReport tr,#debtors tr{margin:0;min-width:0}
+ #tb td[colspan],#ptb td[colspan],#schoolReport td[colspan]{grid-column:1/-1}
+}
+/* Laptop kecil: menu samping lebih ramping, tabel bisa digeser */
+@media (min-width:901px) and (max-width:1250px){
+ :root{--side:208px}
+ .wrap,header .wrap{padding:0 18px}
+ .card{padding:16px}
+ th,td{padding:9px 7px}
+ .acts{flex-wrap:wrap;min-width:118px}
+ .paybox{min-width:120px}
+}
+/* Lebar isi sempit (laptop kecil / tablet mendatar): database & pembayaran jadi kartu */
+@media screen and (min-width:901px) and (max-width:1150px){
+ #db table,#db td,#pay table,#pay td{display:block}
+ #db thead,#pay thead{display:none}
+ #tb,#ptb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ #tb tr,#ptb tr{display:block;min-width:0;border:1px solid var(--line);border-radius:12px;padding:9px 6px}
+ #tb td,#ptb td{border:0;padding:3px 7px}
+ #tb td[data-label]:before,#ptb td[data-label]:before{content:attr(data-label)": ";font-weight:700;color:var(--muted)}
+ #tb td[colspan]{grid-column:1/-1}
+}
+/* Layar besar */
+@media (min-width:1800px){
+ body{font-size:15.5px}
+ .wrap,header .wrap{max-width:1840px}
+ table{font-size:14px}
+}
+/* HP dimiringkan (layar pendek) */
+@media (max-height:500px) and (max-width:1000px){
+ header{position:static;padding:8px 0}
+ .shell{margin-left:0;padding-bottom:calc(52px + env(safe-area-inset-bottom))}
+ .side{inset:auto 0 0 0;width:auto;height:auto;flex-direction:row;padding:3px 4px calc(3px + env(safe-area-inset-bottom));overflow:visible}
+ .brand,.sync,.side .me,.side .tab svg{display:none}
+ .side .tabs{flex-direction:row;width:100%}
+ .side .tab{flex:1;min-height:42px;justify-content:center;padding:4px 2px;font-size:11px}
+ body.showMe .side .me{display:block;position:fixed;top:8px;right:8px;width:min(290px,90vw);margin:0;background:#0b3b43;color:#cfe3e5}
+ #accBtn{display:inline-flex;width:42px;padding:0}
+ #accBtn[hidden]{display:none}
+}
+</style>
 <style media="print">
 .side,.topbar-screen{display:none!important}
 .shell{margin:0}
@@ -290,13 +387,13 @@ td[data-label=No]{white-space:nowrap}
 <aside class="side noprint">
 <div class="brand"><img id="brandLogo" alt="Logo SMA IT Menara Fitrah"><div><strong>SMA IT Menara Fitrah</strong><span>SPMB 2027/2028</span></div></div>
 <nav class="tabs" aria-label="Menu utama">
-<button class="tab active" type="button" data-tab="dash"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Dashboard</span></button>
-<button class="tab" type="button" data-tab="reg"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2.5 21a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></svg><span>Pendaftaran</span></button>
-<button class="tab" type="button" data-tab="db"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span>Database</span></button>
-<button class="tab" type="button" data-tab="pay"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg><span>Pembayaran</span></button>
-<button class="tab" type="button" data-tab="report"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Laporan</span></button>
-<button class="tab" type="button" data-tab="setting" id="tabSetting"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Pengaturan</span></button>
-<button class="tab" type="button" data-tab="users" id="tabUsers" style="display:none"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg><span>Akun</span></button>
+<button class="tab active" type="button" data-tab="dash"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span class="lg">Dashboard</span><span class="sm">Beranda</span></button>
+<button class="tab" type="button" data-tab="reg"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2.5 21a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></svg><span class="lg">Pendaftaran</span><span class="sm">Daftar</span></button>
+<button class="tab" type="button" data-tab="db"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span class="lg">Database</span><span class="sm">Data</span></button>
+<button class="tab" type="button" data-tab="pay"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg><span class="lg">Pembayaran</span><span class="sm">Bayar</span></button>
+<button class="tab" type="button" data-tab="report"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="lg">Laporan</span><span class="sm">Laporan</span></button>
+<button class="tab" type="button" data-tab="setting" id="tabSetting"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span class="lg">Pengaturan</span><span class="sm">Atur</span></button>
+<button class="tab" type="button" data-tab="users" id="tabUsers" style="display:none"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg><span class="lg">Akun</span><span class="sm">Akun</span></button>
 </nav>
 <div class="me" id="me" hidden><b id="meEmail"></b><span id="meRole"></span><div class="actions" style="margin-top:6px"><button type="button" class="secondary" id="mePw" style="padding:4px 8px;font-size:11px">Ganti password</button><button type="button" class="secondary" id="meOut" style="padding:4px 8px;font-size:11px">Keluar</button></div></div>
 <div class="sync" id="sync" role="status"><i></i><span id="syncText">Memuat…</span></div>
@@ -304,7 +401,7 @@ td[data-label=No]{white-space:nowrap}
 <div class="shell">
 <header><div class="wrap"><div class="print-title"><h1>SMA IT MENARA FITRAH</h1><p>SPMB 2027/2028 — Manajemen Pendaftar & Keuangan</p></div>
 <div class="page-title topbar-screen"><h1 id="pageTitle">Dashboard</h1><p id="pageDate"></p></div>
-<button type="button" class="topbar-screen" id="newBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Pendaftar baru</button></div></header>
+<div class="head-actions"><button type="button" class="topbar-screen" id="newBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Pendaftar baru</button><button type="button" class="topbar-screen secondary" id="accBtn" aria-label="Akun saya" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button></div></div></header>
 
 <main class="wrap">
 <div id="rescue" class="notice noprint" style="margin-bottom:16px" role="alert" hidden></div>
@@ -818,7 +915,7 @@ function printDetail(id){
  } else go();
 }
 window.addEventListener('afterprint',()=>document.body.classList.remove('printDetail','printList'));
-function switchTab(id){document.querySelectorAll('.tabpage').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tab').forEach(x=>{const on=x.dataset.tab===id;x.classList.toggle('active',on);if(on){x.setAttribute('aria-current','page');$('pageTitle').textContent=x.textContent.trim()}else x.removeAttribute('aria-current')});window.scrollTo(0,0)}
+function switchTab(id){document.querySelectorAll('.tabpage').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tab').forEach(x=>{const on=x.dataset.tab===id;x.classList.toggle('active',on);if(on){x.setAttribute('aria-current','page');$('pageTitle').textContent=(x.querySelector('.lg')||x).textContent.trim()}else x.removeAttribute('aria-current')});window.scrollTo(0,0)}
 
 /* ===== Akun: Admin / Pengguna ===== */
 const NATIVE=window.google&&google.script&&google.script.run;
@@ -865,7 +962,7 @@ function applyRole(){
  $('tabSetting').style.display=admin?'':'none';
  $('tabUsers').style.display=admin&&!me.local?'':'none';
  $('rs').style.display=admin?'':'none';
- $('me').hidden=me.local||!me.email;$('meEmail').textContent=me.email;$('meRole').textContent=me.role;
+ $('me').hidden=me.local||!me.email;$('meEmail').textContent=me.email;$('meRole').textContent=me.role;$('accBtn').hidden=$('me').hidden;
  if(!admin)['setting','users'].forEach(t=>{if($(t).classList.contains('active'))switchTab('dash')});
 }
 function loadMe(){
@@ -957,6 +1054,7 @@ $('applyAll').onclick=async()=>{if(!await ask('Terapkan tarif baru?','Tarif dite
 
 $('brandLogo').src=LOGO_SRC;
 $('pageDate').textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+document.addEventListener('click',e=>{if(e.target.closest('#accBtn'))document.body.classList.toggle('showMe');else if(!e.target.closest('#me')||e.target.closest('button'))document.body.classList.remove('showMe')});
 $('newBtn').onclick=()=>{reset();switchTab('reg');$('name').focus()};
 $('debtors').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.pay)openPay(b.dataset.pay);if(b.dataset.wa)wa(b.dataset.wa)};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').open)document.querySelectorAll('.modal.show').forEach(m=>m.classList.remove('show'))});
